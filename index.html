@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Dolce Gusto Genio S</title>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root {
+  --purple:#4a2d7a; --purple-dk:#36205c; --magenta:#c5168c; --red:#e63329;
+  --lime:#a8c83c; --blue:#29a3d4; --orange:#f07d20; --gold:#c98a3a; --teal:#2b7a78;
+  --ink:#2b2138; --soft:#f6f3fb; --muted:#8b7fa3; --line:#ece6f4;
+}
+* { margin:0; padding:0; box-sizing:border-box; -webkit-tap-highlight-color:transparent; }
+body { font-family:'Poppins',sans-serif; background:var(--soft); color:var(--ink); min-height:100vh; }
+#lang { min-height:100vh; display:flex; flex-direction:column; align-items:center; justify-content:center; padding:40px 24px; text-align:center; background:linear-gradient(150deg,var(--purple),var(--purple-dk)); position:relative; overflow:hidden; }
+#lang::before,#lang::after { content:''; position:absolute; border-radius:50%; }
+#lang::before { width:280px;height:280px;top:-90px;right:-70px;background:rgba(255,255,255,.04); }
+#lang::after { width:200px;height:200px;bottom:-60px;left:-50px;background:rgba(255,255,255,.04); }
+.lang-inner { position:relative; z-index:1; }
+.brand-tag { display:inline-block; background:#fff; color:var(--purple); font-size:.62rem; font-weight:700; letter-spacing:4px; text-transform:uppercase; padding:5px 12px; border-radius:3px; margin-bottom:22px; }
+.cup-art { font-size:58px; display:block; margin-bottom:14px; }
+.brand-1 { font-size:.75rem; letter-spacing:6px; text-transform:uppercase; color:rgba(255,255,255,.6); font-weight:500; }
+.brand-2 { font-size:clamp(2.4rem,9vw,3.6rem); font-weight:700; color:#fff; line-height:.95; letter-spacing:-1px; }
+.brand-model { display:inline-flex; align-items:center; gap:7px; margin-top:14px; font-size:.9rem; letter-spacing:2px; color:#fff; font-weight:300; }
+.brand-model b { background:#fff; color:var(--purple); font-weight:700; font-size:.8rem; padding:1px 7px; border-radius:3px; letter-spacing:0; }
+.divider { width:50px; height:3px; background:var(--orange); border-radius:2px; margin:26px auto 30px; }
+.lang-q { color:rgba(255,255,255,.7); font-size:.78rem; letter-spacing:1px; margin-bottom:18px; font-weight:300; }
+.lang-row { display:flex; flex-direction:column; gap:11px; width:min(300px,80vw); margin:0 auto; }
+.lang-pick { background:rgba(255,255,255,.08); border:1px solid rgba(255,255,255,.2); color:#fff; font-family:'Poppins',sans-serif; font-size:.95rem; font-weight:500; padding:15px; border-radius:12px; cursor:pointer; transition:all .2s; display:flex; align-items:center; gap:14px; }
+.lang-pick .fl { font-size:1.4rem; }
+.lang-pick .ar { margin-left:auto; opacity:.5; font-size:1.1rem; }
+.lang-pick:hover { background:#fff; color:var(--purple); transform:translateY(-2px); }
+.lang-pick:hover .ar { opacity:1; }
+#app { display:none; min-height:100vh; flex-direction:column; padding-bottom:90px; }
+.appbar { background:var(--purple); color:#fff; padding:16px 20px; display:flex; align-items:center; justify-content:space-between; position:sticky; top:0; z-index:40; }
+.appbar-l { display:flex; align-items:center; gap:9px; }
+.appbar-cup { font-size:1.3rem; }
+.appbar-t { font-weight:600; font-size:1rem; line-height:1; }
+.appbar-t small { display:block; font-size:.55rem; letter-spacing:3px; opacity:.6; font-weight:400; margin-top:3px; }
+.lang-switch { background:rgba(255,255,255,.15); border:none; color:#fff; font-family:'Poppins',sans-serif; font-size:.78rem; font-weight:600; padding:7px 12px; border-radius:20px; cursor:pointer; display:flex; align-items:center; gap:6px; }
+.lang-switch:hover { background:rgba(255,255,255,.28); }
+.content { flex:1; max-width:620px; width:100%; margin:0 auto; padding:26px 18px; }
+.view { display:none; animation:fade .35s ease; }
+.view.active { display:block; }
+@keyframes fade { from{opacity:0;transform:translateY(8px);} to{opacity:1;transform:translateY(0);} }
+.head { margin-bottom:22px; }
+.head h2 { font-size:1.5rem; font-weight:700; letter-spacing:-.5px; }
+.head p { font-size:.85rem; color:var(--muted); margin-top:3px; font-weight:300; }
+.step { background:#fff; border-radius:16px; padding:18px; margin-bottom:13px; display:flex; gap:16px; align-items:flex-start; box-shadow:0 2px 10px rgba(74,45,122,.05); animation:pop .4s ease both; }
+@keyframes pop { from{opacity:0;transform:scale(.97);} to{opacity:1;transform:scale(1);} }
+.step:nth-child(1){animation-delay:.04s}.step:nth-child(2){animation-delay:.08s}.step:nth-child(3){animation-delay:.12s}.step:nth-child(4){animation-delay:.16s}.step:nth-child(5){animation-delay:.2s}.step:nth-child(6){animation-delay:.24s}
+.step-num { width:36px; height:36px; flex-shrink:0; border-radius:11px; background:var(--purple); color:#fff; font-weight:700; font-size:1.05rem; display:flex; align-items:center; justify-content:center; }
+.step-body h3 { font-size:1rem; font-weight:600; margin-bottom:3px; }
+.step-body p { font-size:.86rem; line-height:1.55; color:#5a4f6e; font-weight:300; }
+.step-body p b { color:var(--purple); font-weight:600; }
+.step-tip { margin-top:9px; background:var(--soft); border-left:3px solid var(--orange); padding:8px 11px; border-radius:0 8px 8px 0; font-size:.8rem; color:#6a5d80; line-height:1.5; }
+.step-tip b { color:var(--orange); }
+.cold-box { background:linear-gradient(135deg,#e8f5fb,#d4ecf7); border:1px solid #bfe2f1; border-radius:14px; padding:16px; margin-top:18px; display:flex; gap:13px; align-items:flex-start; }
+.cold-ico { font-size:1.6rem; flex-shrink:0; }
+.cold-box h4 { font-size:.92rem; font-weight:600; color:#1c7aa3; margin-bottom:3px; }
+.cold-box p { font-size:.82rem; color:#2c6a87; line-height:1.5; font-weight:300; }
+.drink { background:#fff; border-radius:16px; margin-bottom:13px; overflow:hidden; box-shadow:0 2px 10px rgba(74,45,122,.05); cursor:pointer; transition:box-shadow .2s; border-left:5px solid var(--accent); }
+.drink:hover { box-shadow:0 6px 22px rgba(74,45,122,.12); }
+.drink-top { padding:14px 16px; display:flex; align-items:center; gap:13px; }
+.cup-svg { width:50px; height:58px; flex-shrink:0; }
+.drink-meta { flex:1; min-width:0; }
+.drink-name { font-size:1.02rem; font-weight:600; }
+.drink-line { font-size:.73rem; color:var(--muted); font-weight:300; margin-top:1px; }
+.drink-pills { display:flex; gap:5px; margin-top:7px; flex-wrap:wrap; }
+.pill { font-size:.64rem; font-weight:500; padding:3px 9px; border-radius:20px; background:var(--soft); color:#6a5d80; }
+.pill.accent { background:var(--accent); color:#fff; }
+.chev { color:var(--muted); font-size:.95rem; transition:transform .25s; flex-shrink:0; }
+.drink.open .chev { transform:rotate(90deg); }
+.drink-detail { max-height:0; overflow:hidden; transition:max-height .35s ease; }
+.drink.open .drink-detail { max-height:540px; }
+.drink-detail-in { padding:0 16px 18px; }
+.drink-desc { font-size:.85rem; color:#5a4f6e; line-height:1.55; font-weight:300; border-top:1px solid var(--line); margin-top:2px; padding-top:13px; padding-bottom:12px; }
+.brew { list-style:none; }
+.brew li { display:flex; gap:11px; font-size:.84rem; color:#4a4060; line-height:1.5; padding:6px 0; }
+.brew li b { color:var(--accent); font-weight:700; flex-shrink:0; }
+.botnav { position:fixed; bottom:0; left:0; right:0; z-index:40; background:#fff; border-top:1px solid var(--line); display:flex; max-width:620px; margin:0 auto; box-shadow:0 -2px 14px rgba(74,45,122,.06); }
+.botnav button { flex:1; border:none; background:none; padding:11px 0 9px; cursor:pointer; font-family:'Poppins',sans-serif; font-size:.68rem; font-weight:500; color:var(--muted); display:flex; flex-direction:column; align-items:center; gap:4px; transition:color .2s; }
+.botnav button .ico { font-size:1.3rem; }
+.botnav button.on { color:var(--purple); font-weight:600; }
+@media(min-width:621px){ .botnav{border-radius:16px 16px 0 0;} }
+</style>
+</head>
+<body>
+
+<div id="lang">
+  <div class="lang-inner">
+    <span class="brand-tag">Krups</span>
+    <span class="cup-art">☕</span>
+    <div class="brand-1">Nescafé</div>
+    <div class="brand-2">Dolce Gusto</div>
+    <div class="brand-model">GENIO <b>S</b></div>
+    <div class="divider"></div>
+    <p class="lang-q">Elegí tu idioma · Choose language · Escolha o idioma</p>
+    <div class="lang-row">
+      <button class="lang-pick" onclick="enter('es')"><span class="fl">🇦🇷</span> Español <span class="ar">→</span></button>
+      <button class="lang-pick" onclick="enter('en')"><span class="fl">🇬🇧</span> English <span class="ar">→</span></button>
+      <button class="lang-pick" onclick="enter('pt')"><span class="fl">🇧🇷</span> Português <span class="ar">→</span></button>
+    </div>
+  </div>
+</div>
+
+<div id="app">
+  <div class="appbar">
+    <div class="appbar-l"><span class="appbar-cup">☕</span><div class="appbar-t">Genio S<small>DOLCE GUSTO</small></div></div>
+    <button class="lang-switch" onclick="backToLang()"><span>🌐</span> <span id="langsw-t">ES</span></button>
+  </div>
+  <div class="content">
+    <div class="view active" id="view-how"></div>
+    <div class="view" id="view-drinks"></div>
+  </div>
+  <nav class="botnav">
+    <button class="on" id="nav-how" onclick="show('how')"><span class="ico">📋</span><span id="nav-how-t">Preparar</span></button>
+    <button id="nav-drinks" onclick="show('drinks')"><span class="ico">☕</span><span id="nav-drinks-t">Cafés</span></button>
+  </nav>
+</div>
+
+<script>
+let UID=0;
+// type: 'mug' (with handle) or 'tall' (glass). layers bottom->top fractions. foam bool.
+function cupSVG(type, layers, foam){
+  const id='c'+(UID++);
+  let liq='', y=50;
+  layers.forEach(l=>{ const h=l.h*36; y-=h; liq+=`<rect x="15" y="${y.toFixed(1)}" width="22" height="${(h+0.4).toFixed(1)}" fill="${l.color}"/>`; });
+  const foamEl = foam ? `<ellipse cx="26" cy="${(y-1).toFixed(1)}" rx="11.5" ry="3.6" fill="#fff6ec"/><ellipse cx="26" cy="${(y-2.6).toFixed(1)}" rx="8" ry="2.6" fill="#fffaf3"/>` : '';
+  if(type==='tall'){
+    return `<svg class="cup-svg" viewBox="0 0 52 64"><clipPath id="${id}"><path d="M16 12 L36 12 L34 52 L18 52 Z"/></clipPath><g clip-path="url(#${id})">${liq}${foamEl}</g><path d="M16 12 L36 12 L34 52 L18 52 Z" fill="none" stroke="#cdbfe2" stroke-width="1.6"/></svg>`;
+  }
+  const handle=`<path d="M37 22 q9 1 9 10 q0 9 -9 10" fill="none" stroke="#cdbfe2" stroke-width="3"/>`;
+  return `<svg class="cup-svg" viewBox="0 0 54 64"><clipPath id="${id}"><rect x="13" y="12" width="26" height="40" rx="4"/></clipPath>${handle}<g clip-path="url(#${id})">${liq}${foamEl}</g><rect x="13" y="12" width="26" height="40" rx="4" fill="none" stroke="#cdbfe2" stroke-width="1.6"/></svg>`;
+}
+function iceCup(){
+  const id='c'+(UID++);
+  return `<svg class="cup-svg" viewBox="0 0 52 64"><clipPath id="${id}"><path d="M16 12 L36 12 L34 52 L18 52 Z"/></clipPath><g clip-path="url(#${id})"><rect x="15" y="14" width="22" height="38" fill="#2a160a"/><rect x="20" y="18" width="7" height="7" rx="1.5" fill="rgba(255,255,255,.45)" transform="rotate(12 23 21)"/><rect x="27" y="26" width="6" height="6" rx="1.5" fill="rgba(255,255,255,.4)" transform="rotate(-10 30 29)"/><rect x="18" y="32" width="6" height="6" rx="1.5" fill="rgba(255,255,255,.4)" transform="rotate(18 21 35)"/></g><path d="M16 12 L36 12 L34 52 L18 52 Z" fill="none" stroke="#cdbfe2" stroke-width="1.6"/></svg>`;
+}
+
+const COFFEE='#3a1d0c', COFFEE2='#5a3418', CREMA='#a9703a', MILK='#f3e4cf', MILK2='#e8d3b4', DDL='#c98a3a';
+
+const T = {
+es:{ sw:"ES", nav_how:"Preparar", nav_drinks:"Cafés", how_h:"Cómo hacer tu café", how_p:"5 pasos y listo",
+  steps:[
+    {n:"1",t:"Cargá el agua",p:"Sacá el <b>depósito de agua</b> (atrás a la izquierda), llenalo con agua fría hasta la línea MAX y volvé a ponerlo."},
+    {n:"2",t:"Prendé la máquina",p:"Levantá la <b>palanca negra</b> de arriba. Se enciende sola. Esperá ~40 seg hasta que la luz roja quede fija.",tip:"¿Lo querés frío? Apretá el <b>botón termómetro</b> apenas se prende → pasa a azul."},
+    {n:"3",t:"Poné la cápsula",p:"Colocá la <b>cápsula</b> en el porta-cápsulas y bajá la palanca con firmeza.",tip:"¿Bebida con leche? Va primero la cápsula de <b>leche</b>, después la de café."},
+    {n:"4",t:"Elegí la cantidad",p:"Girá el <b>anillo</b> con las barritas de luz: más barras = más café. El botón <b>XL</b> es para taza grande."},
+    {n:"5",t:"Apretá inicio",p:"Tocá el <b>botón del centro</b> (taza). La máquina se detiene sola al terminar. ¡Listo!"},
+    {n:"6",t:"Sacá la cápsula",p:"Levantá la palanca, retirá el porta-cápsulas y tirá la cápsula usada. <b>Ojo: está caliente.</b>"},
+  ],
+  cold_h:"Café frío", cold_p:"Para bebidas Ice: apretá el botón del termómetro al encender (luz azul) y poné hielo en el vaso antes de preparar.",
+  drinks_h:"Tipos de café", drinks_p:"Tocá uno para ver cómo se hace" },
+en:{ sw:"EN", nav_how:"Brew", nav_drinks:"Drinks", how_h:"How to make your coffee", how_p:"5 steps and done",
+  steps:[
+    {n:"1",t:"Fill the water",p:"Take out the <b>water tank</b> (back left), fill with cold water to the MAX line and put it back."},
+    {n:"2",t:"Turn it on",p:"Lift the <b>black lever</b> on top. It powers on by itself. Wait ~40 sec until the red light stays solid.",tip:"Want it cold? Press the <b>thermometer button</b> right after it turns on → turns blue."},
+    {n:"3",t:"Insert the capsule",p:"Place the <b>capsule</b> in the holder and push the lever firmly down.",tip:"Milky drink? The <b>milk</b> capsule goes first, then the coffee one."},
+    {n:"4",t:"Choose the amount",p:"Turn the <b>ring</b> with the light bars: more bars = more coffee. The <b>XL</b> button is for a large cup."},
+    {n:"5",t:"Press start",p:"Tap the <b>center button</b> (cup). The machine stops on its own when finished. Done!"},
+    {n:"6",t:"Remove the capsule",p:"Lift the lever, take out the holder and toss the used capsule. <b>Careful: it's hot.</b>"},
+  ],
+  cold_h:"Iced coffee", cold_p:"For Ice drinks: press the thermometer button when turning on (blue light) and add ice to the glass before brewing.",
+  drinks_h:"Coffee types", drinks_p:"Tap one to see how it's made" },
+pt:{ sw:"PT", nav_how:"Preparar", nav_drinks:"Cafés", how_h:"Como fazer seu café", how_p:"5 passos e pronto",
+  steps:[
+    {n:"1",t:"Encha a água",p:"Retire o <b>reservatório de água</b> (atrás à esquerda), encha com água fria até a linha MAX e recoloque."},
+    {n:"2",t:"Ligue a máquina",p:"Levante a <b>alavanca preta</b> de cima. Liga sozinha. Espere ~40 seg até a luz vermelha ficar fixa.",tip:"Quer gelado? Aperte o <b>botão termômetro</b> assim que ligar → fica azul."},
+    {n:"3",t:"Coloque a cápsula",p:"Coloque a <b>cápsula</b> no suporte e baixe a alavanca com firmeza.",tip:"Bebida com leite? A cápsula de <b>leite</b> vai primeiro, depois a de café."},
+    {n:"4",t:"Escolha a quantidade",p:"Gire o <b>anel</b> com as barrinhas de luz: mais barras = mais café. O botão <b>XL</b> é para xícara grande."},
+    {n:"5",t:"Aperte iniciar",p:"Toque no <b>botão central</b> (xícara). A máquina para sozinha ao terminar. Pronto!"},
+    {n:"6",t:"Retire a cápsula",p:"Levante a alavanca, retire o suporte e descarte a cápsula usada. <b>Cuidado: está quente.</b>"},
+  ],
+  cold_h:"Café gelado", cold_p:"Para bebidas Ice: aperte o botão termômetro ao ligar (luz azul) e coloque gelo no copo antes de preparar.",
+  drinks_h:"Tipos de café", drinks_p:"Toque em um para ver como fazer" }
+};
+
+const DRINKS = [
+  { cup:cupSVG('mug',[{color:COFFEE,h:.7},{color:CREMA,h:.3}],false), accent:'var(--magenta)',
+    es:{name:'Espresso',line:'Cortito e intenso',pills:['1 cápsula','50 ml','Intenso'],desc:'El clásico italiano. Chico pero con mucho carácter. Para los que les gusta el café fuerte.',brew:['Poné la cápsula de Espresso.','Girá el anillo a 2–3 barras (50 ml).','Apretá inicio. Servilo en taza chica.']},
+    en:{name:'Espresso',line:'Short & intense',pills:['1 capsule','50 ml','Intense'],desc:'The Italian classic. Small but full of character. For those who like strong coffee.',brew:['Insert the Espresso capsule.','Turn the ring to 2–3 bars (50 ml).','Press start. Serve in a small cup.']},
+    pt:{name:'Espresso',line:'Curto e intenso',pills:['1 cápsula','50 ml','Intenso'],desc:'O clássico italiano. Pequeno mas cheio de caráter. Para quem gosta de café forte.',brew:['Coloque a cápsula de Espresso.','Gire o anel para 2–3 barras (50 ml).','Aperte iniciar. Sirva em xícara pequena.']} },
+
+  { cup:cupSVG('mug',[{color:COFFEE,h:.55},{color:MILK,h:.45}],false), accent:'var(--gold)',
+    es:{name:'Cortado',line:'Café con un toque de leche',pills:['2 cápsulas','~120 ml','Equilibrado'],desc:'Un espresso suavizado con un poco de leche. Más café que leche, equilibrado y suave.',brew:['1ª cápsula de leche → poca cantidad (2 barras).','Cambiá a la cápsula de espresso → 50 ml.','Mezclá apenas. ¡Servido!']},
+    en:{name:'Cortado',line:'Coffee with a touch of milk',pills:['2 capsules','~120 ml','Balanced'],desc:'An espresso softened with a little milk. More coffee than milk — balanced and smooth.',brew:['1st milk capsule → small amount (2 bars).','Switch to espresso capsule → 50 ml.','Stir lightly. Served!']},
+    pt:{name:'Cortado',line:'Café com um toque de leite',pills:['2 cápsulas','~120 ml','Equilibrado'],desc:'Um espresso suavizado com um pouco de leite. Mais café que leite — equilibrado e suave.',brew:['1ª cápsula de leite → pouca quantidade (2 barras).','Troque para a cápsula de espresso → 50 ml.','Misture levemente. Servido!']} },
+
+  { cup:cupSVG('mug',[{color:COFFEE,h:.65},{color:CREMA,h:.35}],false), accent:'var(--teal)',
+    es:{name:'Lungo',line:'Largo y aromático',pills:['1 cápsula','110 ml','Medio'],desc:'Un espresso más largo, con más agua. Sabor aromático y menos concentrado.',brew:['Poné la cápsula de Lungo.','Girá el anillo a 4–5 barras (110 ml).','Apretá inicio. Taza mediana.']},
+    en:{name:'Lungo',line:'Long & aromatic',pills:['1 capsule','110 ml','Medium'],desc:'A longer espresso with more water. Aromatic flavor, less concentrated.',brew:['Insert the Lungo capsule.','Turn the ring to 4–5 bars (110 ml).','Press start. Medium cup.']},
+    pt:{name:'Lungo',line:'Longo e aromático',pills:['1 cápsula','110 ml','Médio'],desc:'Um espresso mais longo, com mais água. Sabor aromático, menos concentrado.',brew:['Coloque a cápsula de Lungo.','Gire o anel para 4–5 barras (110 ml).','Aperte iniciar. Xícara média.']} },
+
+  { cup:cupSVG('mug',[{color:COFFEE,h:.85},{color:CREMA,h:.15}],false), accent:'var(--red)',
+    es:{name:'Grande / Americano',line:'Largo y suave · XL',pills:['1 cápsula','300 ml','Suave'],desc:'Café largo tipo americano, suave y para la mañana. Se hace con la función XL.',brew:['Poné la cápsula Grande/Americano.','Activá <b>XL</b> y girá a la barra máxima (300 ml).','Apretá inicio. Taza grande o mug.']},
+    en:{name:'Grande / Americano',line:'Long & smooth · XL',pills:['1 capsule','300 ml','Smooth'],desc:'Long americano-style coffee, smooth and great for the morning. Made with the XL function.',brew:['Insert the Grande/Americano capsule.','Press <b>XL</b> and turn to max bar (300 ml).','Press start. Large cup or mug.']},
+    pt:{name:'Grande / Americano',line:'Longo e suave · XL',pills:['1 cápsula','300 ml','Suave'],desc:'Café longo estilo americano, suave e ótimo para a manhã. Feito com a função XL.',brew:['Coloque a cápsula Grande/Americano.','Ative <b>XL</b> e gire até a barra máxima (300 ml).','Aperte iniciar. Xícara grande ou caneca.']} },
+
+  { cup:cupSVG('mug',[{color:COFFEE,h:.4},{color:MILK,h:.6}],true), accent:'var(--lime)',
+    es:{name:'Cappuccino',line:'Con leche, cremoso · 2 cápsulas',pills:['2 cápsulas','240 ml','Cremoso'],desc:'Leche espumosa + café. Se preparan dos cápsulas, una después de la otra.',brew:['1ª cápsula de <b>leche</b> → 200 ml. Apretá inicio.','Cambiá a la cápsula de <b>café</b> → 40 ml.','Total 240 ml. Espolvoreá cacao si querés.']},
+    en:{name:'Cappuccino',line:'Milky & creamy · 2 capsules',pills:['2 capsules','240 ml','Creamy'],desc:'Foamy milk + coffee. Two capsules brewed one after the other.',brew:['1st <b>milk</b> capsule → 200 ml. Press start.','Switch to <b>coffee</b> capsule → 40 ml.','Total 240 ml. Add cocoa if you like.']},
+    pt:{name:'Cappuccino',line:'Com leite, cremoso · 2 cápsulas',pills:['2 cápsulas','240 ml','Cremoso'],desc:'Leite espumado + café. Duas cápsulas preparadas em sequência.',brew:['1ª cápsula de <b>leite</b> → 200 ml. Aperte iniciar.','Troque para a cápsula de <b>café</b> → 40 ml.','Total 240 ml. Polvilhe cacau se quiser.']} },
+
+  { cup:cupSVG('mug',[{color:COFFEE,h:.3},{color:DDL,h:.35},{color:MILK,h:.35}],true), accent:'#b06a1a',
+    es:{name:'Cappuccino Dulce de Leche',line:'Dulce y cremoso · 2 cápsulas',pills:['2 cápsulas','240 ml','Dulce'],desc:'Un cappuccino con el sabor argentino del dulce de leche. Dulce, cremoso e irresistible.',brew:['1ª cápsula de leche/dulce de leche → 200 ml.','Cambiá a la cápsula de café → 40 ml.','Mezclá suave para integrar el dulce. ¡Listo!']},
+    en:{name:'Dulce de Leche Cappuccino',line:'Sweet & creamy · 2 capsules',pills:['2 capsules','240 ml','Sweet'],desc:'A cappuccino with the Argentine flavor of dulce de leche. Sweet, creamy and irresistible.',brew:['1st milk/dulce de leche capsule → 200 ml.','Switch to coffee capsule → 40 ml.','Stir gently to blend the caramel. Done!']},
+    pt:{name:'Cappuccino Doce de Leite',line:'Doce e cremoso · 2 cápsulas',pills:['2 cápsulas','240 ml','Doce'],desc:'Um cappuccino com o sabor argentino do doce de leite. Doce, cremoso e irresistível.',brew:['1ª cápsula de leite/doce de leite → 200 ml.','Troque para a cápsula de café → 40 ml.','Misture suave para integrar o doce. Pronto!']} },
+
+  { cup:cupSVG('tall',[{color:MILK2,h:.35},{color:COFFEE,h:.3},{color:MILK,h:.35}],true), accent:'#9c7b4f',
+    es:{name:'Latte Macchiato',line:'En capas, mucha leche · 2 cápsulas',pills:['2 cápsulas','220 ml','Suave'],desc:'Mucha leche con un toque de café, servido en capas en un vaso alto. El más suave.',brew:['Usá un vaso alto.','1ª cápsula de leche → ~180 ml. Esperá 30 seg.','Cambiá a la cápsula de espresso → 40 ml. Las capas se forman solas.']},
+    en:{name:'Latte Macchiato',line:'Layered, extra milky · 2 capsules',pills:['2 capsules','220 ml','Mild'],desc:'Lots of milk with a touch of coffee, served in layers in a tall glass. The mildest.',brew:['Use a tall glass.','1st milk capsule → ~180 ml. Wait 30 sec.','Switch to espresso capsule → 40 ml. Layers form on their own.']},
+    pt:{name:'Latte Macchiato',line:'Em camadas, muito leite · 2 cápsulas',pills:['2 cápsulas','220 ml','Suave'],desc:'Muito leite com um toque de café, servido em camadas num copo alto. O mais suave.',brew:['Use um copo alto.','1ª cápsula de leite → ~180 ml. Espere 30 seg.','Troque para a cápsula de espresso → 40 ml. As camadas se formam sozinhas.']} },
+
+  { cup:cupSVG('mug',[{color:COFFEE2,h:.5},{color:MILK2,h:.5}],false), accent:'#7a5230',
+    es:{name:'Café au Lait',line:'Café con leche clásico · 2 cápsulas',pills:['2 cápsulas','~240 ml','Suave'],desc:'El clásico café con leche francés: partes iguales de café y leche caliente. Reconfortante.',brew:['1ª cápsula de leche → ~120 ml.','Cambiá a la cápsula de café → ~120 ml.','Mezclá. Ideal para el desayuno.']},
+    en:{name:'Café au Lait',line:'Classic coffee with milk · 2 capsules',pills:['2 capsules','~240 ml','Mild'],desc:'The classic French coffee with milk: equal parts coffee and hot milk. Comforting.',brew:['1st milk capsule → ~120 ml.','Switch to coffee capsule → ~120 ml.','Stir. Perfect for breakfast.']},
+    pt:{name:'Café au Lait',line:'Café com leite clássico · 2 cápsulas',pills:['2 cápsulas','~240 ml','Suave'],desc:'O clássico café com leite francês: partes iguais de café e leite quente. Reconfortante.',brew:['1ª cápsula de leite → ~120 ml.','Troque para a cápsula de café → ~120 ml.','Misture. Ideal para o café da manhã.']} },
+
+  { cup:iceCup(), accent:'var(--blue)',
+    es:{name:'Over Ice / Frío',line:'Refrescante, con hielo · 2 cápsulas',pills:['2 cápsulas','+ hielo','Frío'],desc:'Café helado bien refrescante. Acordate de activar el modo frío (botón termómetro = azul).',brew:['Apretá el botón termómetro → modo frío (azul).','Llená el vaso con hielo (~150 g).','Poné la cápsula Ice/Cold Brew → 150 ml. ¡Listo!']},
+    en:{name:'Over Ice / Cold',line:'Refreshing, over ice · 2 capsules',pills:['2 capsules','+ ice','Cold'],desc:'A nice refreshing iced coffee. Remember to switch on cold mode (thermometer button = blue).',brew:['Press the thermometer button → cold mode (blue).','Fill the glass with ice (~150 g).','Insert the Ice/Cold Brew capsule → 150 ml. Done!']},
+    pt:{name:'Over Ice / Gelado',line:'Refrescante, com gelo · 2 cápsulas',pills:['2 cápsulas','+ gelo','Gelado'],desc:'Café gelado bem refrescante. Lembre de ativar o modo frio (botão termômetro = azul).',brew:['Aperte o botão termômetro → modo frio (azul).','Encha o copo com gelo (~150 g).','Coloque a cápsula Ice/Cold Brew → 150 ml. Pronto!']} },
+];
+
+let lang='es';
+function enter(l){ lang=l; document.getElementById('lang').style.display='none'; document.getElementById('app').style.display='flex'; build(); }
+function backToLang(){ document.getElementById('app').style.display='none'; document.getElementById('lang').style.display='flex'; }
+function show(v){
+  document.getElementById('view-how').classList.toggle('active',v==='how');
+  document.getElementById('view-drinks').classList.toggle('active',v==='drinks');
+  document.getElementById('nav-how').classList.toggle('on',v==='how');
+  document.getElementById('nav-drinks').classList.toggle('on',v==='drinks');
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+function build(){
+  const d=T[lang];
+  document.getElementById('langsw-t').textContent=d.sw;
+  document.getElementById('nav-how-t').textContent=d.nav_how;
+  document.getElementById('nav-drinks-t').textContent=d.nav_drinks;
+  let h=`<div class="head"><h2>${d.how_h}</h2><p>${d.how_p}</p></div>`;
+  d.steps.forEach(s=>{ h+=`<div class="step"><div class="step-num">${s.n}</div><div class="step-body"><h3>${s.t}</h3><p>${s.p}</p>${s.tip?`<div class="step-tip">💡 ${s.tip}</div>`:''}</div></div>`; });
+  h+=`<div class="cold-box"><span class="cold-ico">🧊</span><div><h4>${d.cold_h}</h4><p>${d.cold_p}</p></div></div>`;
+  document.getElementById('view-how').innerHTML=h;
+  let c=`<div class="head"><h2>${d.drinks_h}</h2><p>${d.drinks_p}</p></div>`;
+  DRINKS.forEach((dr,i)=>{
+    const L=dr[lang];
+    const pills=L.pills.map((p,j)=>`<span class="pill${j===0?' accent':''}">${p}</span>`).join('');
+    const brew=L.brew.map((b,j)=>`<li><b>${j+1}</b>${b}</li>`).join('');
+    c+=`<div class="drink" style="--accent:${dr.accent}" onclick="toggle(${i})" id="dr-${i}"><div class="drink-top">${dr.cup}<div class="drink-meta"><div class="drink-name">${L.name}</div><div class="drink-line">${L.line}</div><div class="drink-pills">${pills}</div></div><span class="chev">›</span></div><div class="drink-detail"><div class="drink-detail-in"><p class="drink-desc">${L.desc}</p><ul class="brew">${brew}</ul></div></div></div>`;
+  });
+  document.getElementById('view-drinks').innerHTML=c;
+  show('how');
+}
+function toggle(i){ document.getElementById('dr-'+i).classList.toggle('open'); }
+</script>
+</body>
+</html>
